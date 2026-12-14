@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Analytics } from '@vercel/analytics/react';
 import { ThemeProvider } from './context/ThemeContext';
 import { ToastProvider } from './context/ToastContext';
 import { WorkspaceProvider, useWorkspace } from './context/WorkspaceContext';
@@ -76,13 +77,16 @@ const WorkspaceShell: React.FC = () => {
 
 export const App: React.FC = () => {
   return (
-    <ThemeProvider>
-      <ToastProvider>
-        <WorkspaceProvider>
-          <WorkspaceShell />
-        </WorkspaceProvider>
-      </ToastProvider>
-    </ThemeProvider>
+    <>
+      <ThemeProvider>
+        <ToastProvider>
+          <WorkspaceProvider>
+            <WorkspaceShell />
+          </WorkspaceProvider>
+        </ToastProvider>
+      </ThemeProvider>
+      <Analytics />
+    </>
   );
 };
 
